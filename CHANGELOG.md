@@ -1,8 +1,14 @@
+## [2.0.0] - 2026-10-15
+
+### Added 
+- Added support for 12.1.5
+
+---
+
 ## [1.9.9] - 2026-10-08
 
 ### Added 
 - Nil-guards for LibEditMode layouts for 12.1.5 and WoW:Forever
-- Added support for 12.1.5
 
 ### Removed
 - Old code that have been redundant for a long time but just been ignored.
