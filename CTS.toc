@@ -1,4 +1,4 @@
-## Interface: 120105, 120100
+## Interface: 120107, 120105
 ## Title: |cff00d9ffCTS|r
 ## Notes: Combat Timer and Status
 ## Author: Aurs
@@ -13,7 +13,7 @@
 ## X-Font-Files: Interface\AddOns\CTS\Media\Fonts\Expressway.ttf, Interface\AddOns\CTS\Media\Fonts\Monas.ttf, Interface\AddOns\CTS\Media\Fonts\Accidental_Presidency.ttf, Interface\AddOns\CTS\Media\Fonts\ActionMan.ttf, Interface\AddOns\CTS\Media\Fonts\ContinuumMedium.ttf, Interface\AddOns\CTS\Media\Fonts\DieDieDie.ttf, Interface\AddOns\CTS\Media\Fonts\Homespun.ttf, Interface\AddOns\CTS\Media\Fonts\PTSansNarrow.ttf
 
 # Libs
-libs\LibStub\LibStub.lua
+libs\LibEditMode\namespaced.lua
 libs\LibEditMode\embed.xml
 
 Theme.lua

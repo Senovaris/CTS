@@ -1,3 +1,13 @@
+## [2.0.1] - 2026-12-03
+
+### Added
+- Added support for 12.1.7
+
+### Fixed
+- Fixed positioning issues with LibEditMode
+
+---
+
 ## [2.0.0] - 2026-10-15
 
 ### Added 

@@ -1,6 +1,6 @@
-local ADDON_NAME, namespace = ...
-local L = namespace.L
-local K = namespace.localeFont
+local ADDON_NAME, CS = ...
+local L = CS.L
+local K = CS.localeFont
 
 statusDB = statusDB
 	or {
@@ -82,7 +82,8 @@ status:SetScript("OnEvent", function(_, event)
 		status:ClearAllPoints()
 		status:SetPoint("CENTER", UIParent, "CENTER", statusDB.x, statusDB.y)
 		CTS_UpdateStatusFont()
-		local LEM = LibStub("LibEditMode")
+
+		local LEM = CS.LibEditMode
 
 		if LEM then
 			local function onPositionChanged(frame, layoutName, point, x, y)
