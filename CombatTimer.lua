@@ -1,3 +1,5 @@
+local ADDON_NAME, CT = ...
+
 timerDB = timerDB
 	or {
 		enabled = true,
@@ -78,7 +80,7 @@ timer:SetScript("OnEvent", function(self, event)
 		timer:SetPoint("CENTER", UIParent, "CENTER", timerDB.x, timerDB.y)
 		CTS_UpdateTimerFont()
 
-		local LEM = LibStub("LibEditMode")
+		local LEM = CT.LibEditMode
 
 		if LEM then
 			local function onPositionChanged(frame, layoutName, point, x, y)

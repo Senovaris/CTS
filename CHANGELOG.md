@@ -1,3 +1,10 @@
+## [2.0.2] - 2026-12-04
+
+### Fixed
+- Fixed CombaTimer Library load issues
+
+---
+
 ## [2.0.1] - 2026-12-03
 
 ### Added
