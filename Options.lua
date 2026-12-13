@@ -95,6 +95,16 @@ if kFTS then
 	tFD:SetAlpha(0.4)
 	tFD:EnableMouse(false)
 end
+L1:Space(12)
+L1:Separator()
+L1:Space()
+
+hideTOOC = L1:Check(L["Hide timer out of combat"], function()
+	return timerDB.hideOutOfCombat
+end, function(val)
+	timerDB.hideOutOfCombat = val
+	CTS_updateVisibility()
+end)
 
 local L2 = AursUI.NewLayout(tabs[2].content, 16, -10)
 
@@ -146,7 +156,6 @@ end)
 
 L2:Separator()
 L2:Space(22)
-
 cSS = L2:Slider(L["Combat text size"], 8, 60, function()
 	return statusDB.size
 end, function(val)
@@ -186,6 +195,7 @@ panel:SetScript("OnShow", function()
 	eCT.SetChecked(timerDB.enabled)
 	tSS.SetValue(timerDB.size)
 	tFD.SetSelected(timerDB.font or "Interface\\AddOns\\CTS\\Media\\fonts\\Expressway.ttf")
+	hideTOOC.SetChecked(timerDB.hideOutOfCombat)
 	eCS.SetChecked(statusDB.enabled)
 	tFT.SetChecked(statusDB.fadeToggle)
 	eOOC.SetChecked(statusDB.oocOnly)

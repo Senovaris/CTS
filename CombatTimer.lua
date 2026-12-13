@@ -1,36 +1,11 @@
 local ADDON_NAME, CT = ...
 
-timerDB = timerDB
-	or {
-		enabled = true,
-		x = 0,
-		y = -55,
-		locked = true,
-		font = "Interface\\AddOns\\CTS\\Media\\fonts\\Expressway.ttf",
-		size = 14,
-	}
-
 timer = CreateFrame("Frame", "CombatTimer", UIParent, "BackdropTemplate")
-timer:SetSize(100, 20)
-timer:SetPoint("CENTER", UIParent, "CENTER", timerDB.x, timerDB.y)
+timer:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
 timer:SetMovable(true)
 timer:EnableMouse(false)
 timer:RegisterForDrag("LeftButton")
 timer:SetClampedToScreen(true)
-
-timer:SetScript("OnDragStart", function(self)
-	if not timerDB.locked then
-		self:StartMoving()
-	end
-end)
-
-timer:SetScript("OnDragStop", function(self)
-	self:StopMovingOrSizing()
-
-	local _, _, _, x, y = self:GetPoint()
-	timerDB.x = x
-	timerDB.y = y
-end)
 
 if not timer.NineSlice then
 	timer:SetBackdrop({
@@ -41,21 +16,28 @@ if not timer.NineSlice then
 		edgeSize = 16,
 		insets = { left = 2, right = 2, top = 2, bottom = 2 },
 	})
-	timer:SetBackdropColor(0.05, 0.05, 0.08, 0.95)
-	timer:SetBackdropBorderColor(0.73, 0.60, 0.97, 1)
+	timer:SetBackdropColor(0, 0, 0, 0)
+	timer:SetBackdropBorderColor(0, 0, 0, 0)
 end
-
-timer:SetBackdropColor(0, 0, 0, 0)
-timer:SetBackdropBorderColor(0, 0, 0, 0)
 
 timerText = timer:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 timerText:SetPoint("CENTER", timer, "CENTER", 0, 0)
-timerText:SetText("[0.00]")
+timerText:SetText("[0:00]")
 timerText:SetTextColor(1, 1, 1, 1)
-timerText:Hide()
+timerText:SetAlpha(0.5)
+timerText:Show()
+
+local sizeTemplate = "[00:00]"
+local padding = 4
 
 function CTS_UpdateTimerFont()
 	timerText:SetFont(timerDB.font, timerDB.size, "OUTLINE, THIN")
+	local currentTime = timerText:GetText()
+	timerText:SetText(sizeTemplate)
+	local timerWidth = timerText:GetStringWidth()
+	local timerHeight = timerText:GetStringHeight()
+	timer:SetSize(timerWidth + padding, timerHeight + padding)
+	timerText:SetText(currentTime)
 end
 
 timer:RegisterEvent("PLAYER_REGEN_DISABLED")
@@ -64,17 +46,25 @@ timer:RegisterEvent("PLAYER_LOGIN")
 
 local combatStartTime
 
+function CTS_updateVisibility()
+	if combatStartTime or not timerDB.hideOutOfCombat then
+		timer:Show()
+	else
+		timer:Hide()
+	end
+end
+
 timer:SetScript("OnEvent", function(self, event)
 	if event == "PLAYER_LOGIN" then
-		timerDB = timerDB
-			or {
-				enabled = true,
-				x = 0,
-				y = 55,
-				locked = true,
-				font = "Interface\\AddOns\\CTS\\Media\\fonts\\Expressway.ttf",
-				size = 14,
-			}
+		timerDB = timerDB or {}
+		if timerDB.enabled == nil then
+			timerDB.enabled = true
+		end
+		timerDB.font = timerDB.font or "Interface\\AddOns\\CTS\\Media\\fonts\\Expressway.ttf"
+		timerDB.size = timerDB.size or 14
+		if timerDB.hideOutOfCombat == nil then
+			timerDB.hideOutOfCombat = true
+		end
 
 		timer:ClearAllPoints()
 		timer:SetPoint("CENTER", UIParent, "CENTER", timerDB.x, timerDB.y)
@@ -127,20 +117,21 @@ timer:SetScript("OnEvent", function(self, event)
 			end)
 			LEM:AddFrame(timer, onPositionChanged, defaultPosition)
 		end
+		CTS_updateVisibility()
 	elseif event == "PLAYER_REGEN_DISABLED" then
 		combatStartTime = GetTime()
-		timerText:Show()
+		-- timerText:Show()
+		timerText:SetAlpha(1)
 		timer:SetBackdropColor(0, 0, 0, 0)
 		timer:SetBackdropBorderColor(0, 0, 0, 0)
+		CTS_updateVisibility()
 	elseif event == "PLAYER_REGEN_ENABLED" then
 		combatStartTime = nil
-		timerText:Hide()
-		if not timerDB.locked then
-			timer:SetBackdropColor(0.05, 0.05, 0.08, 0.95)
-			timer:SetBackdropBorderColor(0.73, 0.60, 0.97, 1)
-		end
+		timerText:SetAlpha(0.5)
+		CTS_updateVisibility()
 	end
 end)
+
 timer:SetScript("OnUpdate", function(self, elapsed)
 	if combatStartTime then
 		local elapsedTime = GetTime() - combatStartTime
