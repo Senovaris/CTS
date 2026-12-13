@@ -5,7 +5,7 @@
 ## Category: Aurs UI
 ## Version: @project-version@
 ## SavedVariables: timerDB, statusDB
-## IconTexture: Interface\AddOns\CTS\Media\logo.png
+## IconTexture: Interface\AddOns\CTS\Media\icon.tga
 
 ## X-Curse-Project-ID: 1439839
 ## X-Wago-ID: kNM3OQKz
