@@ -97,7 +97,6 @@ if kFTS then
 end
 L1:Space(12)
 L1:Separator()
-L1:Space()
 
 hideTOOC = L1:Check(L["Hide timer out of combat"], function()
 	return timerDB.hideOutOfCombat

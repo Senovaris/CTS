@@ -21,14 +21,14 @@ if not timer.NineSlice then
 end
 
 timerText = timer:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-timerText:SetPoint("CENTER", timer, "CENTER", 0, 0)
-timerText:SetText("[0:00]")
+timerText:SetPoint("LEFT", timer, "LEFT", 0, 0)
+timerText:SetText("[00:00]")
 timerText:SetTextColor(1, 1, 1, 1)
 timerText:SetAlpha(0.5)
 timerText:Show()
 
 local sizeTemplate = "[00:00]"
-local padding = 4
+local padding = 1
 
 function CTS_UpdateTimerFont()
 	timerText:SetFont(timerDB.font, timerDB.size, "OUTLINE, THIN")
@@ -137,6 +137,6 @@ timer:SetScript("OnUpdate", function(self, elapsed)
 		local elapsedTime = GetTime() - combatStartTime
 		local minutes = math.floor(elapsedTime / 60)
 		local seconds = math.floor(elapsedTime % 60)
-		timerText:SetText(string.format("[%d:%02d]", minutes, seconds))
+		timerText:SetText(string.format("[%02d:%02d]", minutes, seconds))
 	end
 end)

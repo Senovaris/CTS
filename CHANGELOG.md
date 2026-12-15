@@ -1,10 +1,12 @@
 # CTS changelog
 
-## 2.0.4 - unreleased
+## 2.0.4 - 2026-12-15
 > The timer can now stay visible outside combat, and its frame fits the text.
 
 ### Retail & Forever
 - **[Added]** Option to show the combat timer outside of combat (hidden by default, as before)
+- **[Changed]** Timer to display [00:00] instead of [0:00]
+- **[Changed]** Timer text anchors to the left of the frame for a little smoother update look
 - **[Changed]** Timer frame resizes to match the timer text at any font or size
 - **[Changed]** New settings are added to existing saved settings after an update
 - **[Removed]** Redundant settings setup that ran before saved settings were loaded
